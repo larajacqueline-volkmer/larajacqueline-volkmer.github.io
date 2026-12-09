@@ -22,6 +22,8 @@
 * [Studienübersicht · Demo](./study-demo/) · Beispielmodule und ECTS-Fortschritt verwalten.
 * [Brain App](./brain-app/) · Lokaler Wissensbereich für Notizen, Code und Mindmaps.
 
+* [Farmspiel](./farmspiel/) · Garten-Spiel-Demo mit lokalem Fortschritt.
+
 ## Qualitätssicherung
 
-Die bisher dokumentierten Tests und bekannten Einschränkungen stehen in [STATUS.md](./STATUS.md). Weitere Apps sind vorhanden, aber nicht automatisch vollständig getestet. Die zentrale [App-Übersicht](https://larajacqueline-volkmer.github.io/studio-apps/) enthält alle 14 Anwendungen.
+Die bisher dokumentierten Tests und bekannten Einschränkungen stehen in [STATUS.md](./STATUS.md). Weitere Apps sind vorhanden, aber nicht automatisch vollständig getestet. Die zentrale [App-Übersicht](https://larajacqueline-volkmer.github.io/studio-apps/) enthält alle 15 Anwendungen.
