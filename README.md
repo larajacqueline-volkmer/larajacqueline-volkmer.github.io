@@ -6,7 +6,7 @@ Persönliches Webportfolio und Sammlung interaktiver Webanwendungen.
 
 - [Portfolio](https://larajacqueline-volkmer.github.io/)
 - [Digitales Portfolio](https://larajacqueline-volkmer.github.io/lara-jv-digital/) · statische Kopie der ChatGPT-Site
-- [App Studio](https://larajacqueline-volkmer.github.io/studio-apps/) · 14 Anwendungen
+- [App Studio](https://larajacqueline-volkmer.github.io/studio-apps/) · 15 Anwendungen
 - [App-Verzeichnis](./studio-apps/README.md) und [dokumentierter Teststand](./studio-apps/STATUS.md)
 
 ## Weitere Repositories
