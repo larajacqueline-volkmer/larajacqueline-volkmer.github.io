@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Snake by LJV</title><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><meta name="theme-color" content="#0b0c10">
+
+<style>
+:root{
+  --bg:#0b0c10;
+  --panel:#11131a;
+  --text:#e8e9ee;
+  --muted:#a9adbb;
+  --accent:#7c5cff;
+  --border:rgba(255,255,255,.08);
+}
+
+body{
+  margin:0;
+  min-height:100vh;
+  display:grid;
+  place-items:center;
+  background:var(--bg);
+  font-family:system-ui;
+  color:var(--text);
+}
+
+.wrap{
+  width:min(560px,92vw);
+  background:var(--panel);
+  padding:20px;
+  border-radius:16px;
+  border:1px solid var(--border);
+}
+
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+canvas{
+  width:100%;
+  background:#000;
+  border-radius:12px;
+  margin-top:10px;
+}
+
+footer{
+  margin-top:12px;
+  padding-top:10px;
+  border-top:1px solid var(--border);
+  font-size:12px;
+  color:var(--muted);
+  text-align:center;
+}
+
+/* -------- GAME OVER OVERLAY -------- */
+
+.overlay{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:rgba(0,0,0,.65);
+  border-radius:12px;
+  opacity:0;
+  pointer-events:none;
+  transition:.25s;
+}
+
+.overlay.show{
+  opacity:1;
+  pointer-events:auto;
+}
+
+.overlay-box{
+  background:#161822;
+  border:1px solid var(--border);
+  padding:18px 20px;
+  border-radius:12px;
+  text-align:center;
+}
+
+button{
+  margin-top:10px;
+  padding:8px 14px;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+  background:var(--accent);
+  color:white;
+}
+
+.canvas-wrap{
+  position:relative;
+}
+*{box-sizing:border-box}.wrap{width:min(560px,calc(100vw - 24px));padding:16px;margin-block:12px}header{gap:12px;flex-wrap:wrap}h1{font-size:clamp(1.25rem,5vw,1.9rem);margin-block:0}canvas{display:block;touch-action:none}.controls{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.controls button{min-width:44px;min-height:44px}.instructions{color:var(--muted);font-size:.875rem;line-height:1.55}button:focus-visible,footer a:focus-visible{outline:2px solid #fff;outline-offset:3px}footer a{color:var(--text)}.overlay:not(.show){visibility:hidden}
+</style>
+</head>
+
+<body>
+
+<main class="wrap">
+<header>
+  <h1>Snake by LJV</h1>
+  <div>Punkte: <span id="score">0</span> · Bestwert: <span id="best">0</span></div>
+</header>
+
+<div class="canvas-wrap">
+  <canvas id="gameCanvas" width="400" height="400" aria-label="Snake-Spielfeld"></canvas>
+
+  <div id="overlay" class="overlay">
+    <div class="overlay-box">
+      <h3>Game Over</h3>
+      <p>Score: <span id="finalScore">0</span></p>
+      <button id="restartBtn">Neu starten</button>
+    </div>
+  </div>
+</div>
+
+<div class="controls" aria-label="Spielsteuerung"><button data-dir="LEFT" aria-label="Links">←</button><button data-dir="UP" aria-label="Hoch">↑</button><button data-dir="DOWN" aria-label="Runter">↓</button><button data-dir="RIGHT" aria-label="Rechts">→</button><button id="pauseBtn">Pause</button></div><p class="instructions">Pfeiltasten, Wischen oder Pfeilbuttons. Leertaste: Pause.</p>
+<footer><a href="../">Zum App Studio</a> · 
+© 2026 Lara Jacqueline Volkmer
+</footer>
+
+</main>
+
+<script>
+const canvas = document.getElementById("gameCanvas");
+const ctx = canvas.getContext("2d");
+
+const box = 20;
+const grid = canvas.width / box;
+
+const scoreEl = document.getElementById("score");
+const overlay = document.getElementById("overlay");
+const finalScore = document.getElementById("finalScore");
+const restartBtn = document.getElementById("restartBtn");
+
+let snake, food, dir, score, running, paused, nextDir;
+const bestEl=document.getElementById('best');
+const pauseBtn=document.getElementById('pauseBtn');
+let best=0;
+try { best=Number(localStorage.getItem('snake-ljv-best'))||0; } catch {}
+bestEl.textContent=best;
+
+function resetGame(){
+  snake=[{x:10*box,y:10*box}];
+  dir="RIGHT";
+  nextDir=null;
+  paused=false;
+  pauseBtn.textContent="Pause";
+  pauseBtn.disabled=false;
+  score=0;
+  running=true;
+  scoreEl.textContent=score;
+  overlay.classList.remove("show");
+  food=spawnFood();
+  draw();
+}
+
+function spawnFood(){
+  const free=[];
+  const occupied=new Set(snake.map(s=>s.x+','+s.y));
+  for(let y=0;y<grid;y++) for(let x=0;x<grid;x++){
+    const f={x:x*box,y:y*box};
+    if(!occupied.has(f.x+','+f.y)) free.push(f);
+  }
+  return free[Math.floor(Math.random()*free.length)] || null;
+}
+const opposites={UP:'DOWN',DOWN:'UP',LEFT:'RIGHT',RIGHT:'LEFT'};
+function turn(direction){
+  if(running && !paused && !nextDir && direction!==dir && direction!==opposites[dir]) nextDir=direction;
+}
+function togglePause(){
+  if(!running) return;
+  paused=!paused;
+  pauseBtn.textContent=paused?'Fortsetzen':'Pause';
+}
+const keys={ArrowUp:'UP',ArrowDown:'DOWN',ArrowLeft:'LEFT',ArrowRight:'RIGHT'};
+document.addEventListener('keydown',e=>{
+  if(keys[e.key]){e.preventDefault();turn(keys[e.key]);}
+  else if(e.code==='Space' && e.target.tagName!=='BUTTON'){e.preventDefault(); if(!e.repeat)togglePause();}
+});
+document.querySelectorAll('[data-dir]').forEach(b=>b.onclick=()=>turn(b.dataset.dir));
+let swipe;
+canvas.addEventListener('pointerdown',e=>{swipe={x:e.clientX,y:e.clientY,id:e.pointerId};canvas.setPointerCapture?.(e.pointerId);});
+canvas.addEventListener('pointercancel',()=>{swipe=null;});
+canvas.addEventListener('pointerup',e=>{
+  if(!swipe || swipe.id!==e.pointerId) return;
+  const dx=e.clientX-swipe.x,dy=e.clientY-swipe.y;
+  swipe=null;
+  if(Math.max(Math.abs(dx),Math.abs(dy))<18)return;
+  turn(Math.abs(dx)>Math.abs(dy)?(dx>0?'RIGHT':'LEFT'):(dy>0?'DOWN':'UP'));
+});
+pauseBtn.onclick=togglePause;
+restartBtn.onclick=resetGame;
+
+function gameOver(won=false){
+  pauseBtn.disabled=true;
+  overlay.querySelector('h3').textContent=won?'Gewonnen!':'Spiel vorbei';
+  running=false;
+  finalScore.textContent=score;
+  overlay.classList.add("show");
+}
+
+function update(){
+
+  if(!running || paused) return;
+  if(nextDir){dir=nextDir;nextDir=null;}
+
+  let head={...snake[0]};
+
+  if(dir==="UP") head.y-=box;
+  if(dir==="DOWN") head.y+=box;
+  if(dir==="LEFT") head.x-=box;
+  if(dir==="RIGHT") head.x+=box;
+
+  // wrap
+  if(head.x<0) head.x=canvas.width-box;
+  if(head.x>=canvas.width) head.x=0;
+  if(head.y<0) head.y=canvas.height-box;
+  if(head.y>=canvas.height) head.y=0;
+
+  const grows=food && head.x===food.x && head.y===food.y;
+  if(snake.some((s,i)=>(grows || i<snake.length-1) && s.x===head.x && s.y===head.y)){
+    gameOver();
+    return;
+  }
+
+  snake.unshift(head);
+
+  if(grows){
+    score++;
+    scoreEl.textContent=score;
+    if(score>best){best=score;bestEl.textContent=best;try{localStorage.setItem('snake-ljv-best',String(best));}catch{}}
+    food=spawnFood();
+    if(!food)gameOver(true);
+  } else {
+    snake.pop();
+  }
+
+  draw();
+}
+
+function draw(){
+  ctx.fillStyle="#000";
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+
+  ctx.fillStyle="red";
+  if(food)ctx.fillRect(food.x,food.y,box,box);
+
+  snake.forEach((s,i)=>{
+    ctx.fillStyle=i===0?"lime":"green";
+    ctx.fillRect(s.x,s.y,box,box);
+  });
+}
+
+resetGame();
+setInterval(update,100);
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+</script>
+
+</body>
+</html>
