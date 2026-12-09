@@ -15,3 +15,13 @@
 * [Flow Focus Timer](./focus-timer/) · Fokuszeiten einstellen, pausieren und Sitzungen zählen.
 
 * [Vocabit](./vocabit/) · Übersetzungen im Tippquiz üben und eigene Wortpaare ergänzen.
+
+* [Snake by LJV](./snake/) · Klassisches Arcade-Spiel mit Touchsteuerung und lokalem Bestwert.
+* [Brutto-Stundenlohnrechner](./brutto-rechner/) · Monats- und Jahresbrutto aus Stundenlohn und Wochenstunden schätzen.
+* [Block Adventure](./block-adventure/) · Plattformspiel mit lokalem Levelfortschritt.
+* [Studienübersicht · Demo](./study-demo/) · Beispielmodule und ECTS-Fortschritt verwalten.
+* [Brain App](./brain-app/) · Lokaler Wissensbereich für Notizen, Code und Mindmaps.
+
+## Qualitätssicherung
+
+Die bisher dokumentierten Tests und bekannten Einschränkungen stehen in [STATUS.md](./STATUS.md). Weitere Apps sind vorhanden, aber nicht automatisch vollständig getestet. Die zentrale [App-Übersicht](https://larajacqueline-volkmer.github.io/studio-apps/) enthält alle 14 Anwendungen.
