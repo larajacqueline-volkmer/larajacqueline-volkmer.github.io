@@ -1,0 +1,19 @@
+{
+  "name": "Block Adventure by LJV",
+  "short_name": "Block Adventure",
+  "lang": "de",
+  "scope": "./",
+  "id": "./",
+  "start_url": "./",
+  "background_color": "#0b0f1a",
+  "theme_color": "#1a2541",
+  "display": "standalone",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
