@@ -1,0 +1,32 @@
+{
+  "id": "./",
+  "name": "Lara JV digital",
+  "short_name": "Lara JV",
+  "description": "KI-Kunst, Design und digitale Erlebnisse von Lara Jacqueline Volkmer.",
+  "lang": "de",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#08090e",
+  "theme_color": "#0b0d13",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
