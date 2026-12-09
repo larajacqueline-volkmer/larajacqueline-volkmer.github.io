@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Theme Handling:
+   body kann neon (default), dark, light sein.
+   Wir setzen Klassen im JS über useUIStore -> applyTheme()
+*/
+body.dark {
+  --bg: #0a0a0f;
+  --panel: #1a1a27;
+  --border: #2a2a40;
+  --textMain: #ffffff;
+  --accent: #ff00aa;
+  --accentSoft: #66ccff;
+}
+body.light {
+  --bg: #ffffff;
+  --panel: #f3f3f3;
+  --border: #cccccc;
+  --textMain: #000000;
+  --accent: #ff00aa;
+  --accentSoft: #0077ff;
+}
+
+/* Utility classes that respect CSS vars for alt themes */
+.bg-dynamic {
+  background-color: var(--bg, #050510);
+}
+.bg-panel-dynamic {
+  background-color: var(--panel, #0f0f17);
+}
+.text-dynamic {
+  color: var(--textMain, #ffffff);
+}
+.border-dynamic {
+  border-color: var(--border, #2a2a40);
+}
+.text-accent {
+  color: var(--accent, #ff00aa);
+}
+.text-accentSoft {
+  color: var(--accentSoft, #66ccff);
+}
+.bg-accent {
+  background-color: var(--accent, #ff00aa);
+}
+.bg-main {
+  background-color: var(--bg, #050510);
+}
+
