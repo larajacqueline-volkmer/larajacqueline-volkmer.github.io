@@ -1,7 +1,10 @@
 name: Portfolio browser checks
 on:
   push:
-    branches: [portfolio-pwa-check-20261122, portfolio-study-upgrade-20261122, portfolio-focus-20261125, portfolio-vocabit-20261125]
+    branches: [main, portfolio-pwa-check-20261122, portfolio-study-upgrade-20261122, portfolio-focus-20261125, portfolio-vocabit-20261125]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -13,6 +16,11 @@ jobs:
       - run: pip install 'playwright==1.56.0' 'Pillow==11.3.0'
       - run: |
           python -m http.server 8193 --bind 127.0.0.1 --directory studio-apps >/tmp/studio-server.log 2>&1 &
+          for attempt in {1..20}; do
+            if curl --fail --silent http://127.0.0.1:8193/ >/dev/null; then break; fi
+            sleep 1
+          done
+          curl --fail --silent http://127.0.0.1:8193/ >/dev/null
           python studio-apps/checks/browser.py
       - uses: actions/upload-artifact@v4
         if: always()
