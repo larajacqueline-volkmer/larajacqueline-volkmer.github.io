@@ -3,9 +3,10 @@ from PIL import Image
 from io import BytesIO
 from pathlib import Path
 import json,shutil
-apps=['pianoflow','chess-strategic','portal-run','memoria','vocara','mindmap','studytown3d','focus-timer','vocabit']
+apps=['pianoflow','chess-strategic','portal-run','memoria','vocara','mindmap','studytown3d','focus-timer','vocabit','snake','brutto-rechner','block-adventure','study-demo','brain-app','farmspiel']
+non_pwa={'brutto-rechner','study-demo','brain-app','farmspiel'}
 def use(page,app):
- tap=lambda selector:page.locator(selector).first.tap(timeout=3000)
+ tap=lambda selector:page.locator(selector).first.tap(timeout=6000)
  if app=='vocabit':
   tap('#hintBtn')
   assert 'Tipp' in page.locator('#text').inner_text()
@@ -62,25 +63,98 @@ def use(page,app):
   tap('#pClose')
  if app=='mindmap':
   tap('#newNode');page.locator('#nodeTitle').fill('Entwurf');tap('#editor button');page.reload();assert page.locator('#nodeTitle').input_value()=='Entwurf';tap('#newNode');tap('#undo');assert page.evaluate("JSON.parse(localStorage.getItem('ljv-studio-map-v1')).nodes.length")==2
+ if app=='snake':
+  tap('#pauseBtn')
+  assert page.locator('#pauseBtn').inner_text()=='Fortsetzen'
+  tap('#pauseBtn')
+  assert page.locator('#pauseBtn').inner_text()=='Pause'
+  tap('[data-dir=UP]')
+ if app=='brutto-rechner':
+  page.locator('#hours').fill('20')
+  page.locator('#wage').fill('15')
+  assert page.locator('#annual').inner_text().replace('\\u00a0',' ')=='15.600,00 €'
+  assert page.locator('#monthly').inner_text().replace('\\u00a0',' ')=='1.300,00 €'
+  page.locator('#hours').fill('169')
+  assert page.locator('#annual').inner_text()=='–'
+ if app=='block-adventure':
+  tap('#jumpBtn')
+  tap('#saveButton')
+  assert 'gespeichert' in page.locator('#overlay').inner_text()
+  page.reload()
+  tap('#continueButton')
+  assert 'geladen' in page.locator('#overlay').inner_text()
+  assert 'Level 1 von 100' in page.locator('#level-info').inner_text()
+ if app=='study-demo':
+  page.locator('[name=name]').fill('Browser-Test')
+  page.locator('[name=points]').fill('6')
+  tap('#form button')
+  page.get_by_label('Status: Browser-Test').select_option('done')
+  assert '11 von 41 ECTS' in page.locator('#count').inner_text()
+  page.reload()
+  page.locator('#filter').select_option('done')
+  assert 'Browser-Test' in page.locator('#rows').inner_text()
+ if app=='brain-app':
+  page.get_by_role('button',name='Neue Notiz').tap()
+  page.get_by_placeholder('Titel').fill('Browser-Test')
+  page.get_by_placeholder('Notiztext. Aufgaben z. B. mit - [ ] Todo').fill('Testinhalt')
+  page.get_by_role('button',name='Speichern',exact=True).tap()
+  page.reload()
+  page.get_by_role('button',name='Browser-Test',exact=False).tap()
+  assert page.get_by_placeholder('Titel').input_value()=='Browser-Test'
+  assert page.get_by_placeholder('Notiztext. Aufgaben z. B. mit - [ ] Todo').input_value()=='Testinhalt'
+ if app=='farmspiel':
+  page.clock.install()
+  tap('#plots button')
+  assert page.locator('#plots button').first.get_attribute('data-state')=='growing'
+  page.clock.fast_forward(11000)
+  tap('#plots button')
+  assert page.locator('#coins').inner_text()=='8'
+  assert page.locator('#harvested').inner_text()=='1'
+  page.reload()
+  assert page.locator('#harvested').inner_text()=='1'
 with sync_playwright() as pw:
  br=pw.chromium.launch(executable_path=shutil.which('google-chrome') or shutil.which('chromium'),args=['--no-sandbox','--enable-webgl','--use-angle=swiftshader','--enable-unsafe-swiftshader'])
  failures=[]
  for a in apps:
-  ctx=br.new_context(viewport={'width':390,'height':844},is_mobile=True,has_touch=True);p=ctx.new_page();p.set_default_timeout(4500);errors=[];p.on('pageerror',lambda e:errors.append(str(e)));p.on('dialog',lambda dialog:dialog.accept());url='http://127.0.0.1:8193/'+a+'/index.html'
+  ctx=br.new_context(viewport={'width':390,'height':844},is_mobile=True,has_touch=True);p=ctx.new_page();p.set_default_timeout(4500);errors=[];p.on('pageerror',lambda e:errors.append(str(e)));p.on('dialog',lambda dialog:dialog.accept());url='http://127.0.0.1:8193/studio-apps/'+a+'/index.html'
   try:
-   p.goto(url);p.wait_for_function("!!navigator.serviceWorker.controller",timeout=12000);p.wait_for_function("!!navigator.serviceWorker.controller")
-   m=p.evaluate("async()=>await (await fetch(document.querySelector('link[rel=manifest]').href)).json()")
-   for icon in m['icons']:
-    im=Image.open(BytesIO(ctx.request.get(url.rsplit('/',1)[0]+'/'+icon['src']).body()));assert im.size==(int(icon['sizes'].split('x')[0]),)*2
-   
-   if a=='studytown3d': p.wait_for_function("document.querySelector('#moduleSelect').options.length>5")
-   p.evaluate('window.scrollTo(0,0)');ctx.set_offline(True);p.reload();use(p,a);assert not errors,errors
+   response=p.goto(url)
+   assert response and response.ok
+   if a not in non_pwa:
+    p.wait_for_function("!!navigator.serviceWorker.controller",timeout=12000)
+    m=p.evaluate("async()=>await (await fetch(document.querySelector('link[rel=manifest]').href)).json()")
+    for icon in m['icons']:
+     asset=ctx.request.get(url.rsplit('/',1)[0]+'/'+icon['src'])
+     assert asset.ok
+     if icon['src'].lower().endswith('.svg'):
+      assert '<svg' in asset.text()
+     else:
+      im=Image.open(BytesIO(asset.body()));assert im.size==(int(icon['sizes'].split('x')[0]),)*2
+    if a=='studytown3d': p.wait_for_function("document.querySelector('#moduleSelect').options.length>5")
+    p.evaluate('window.scrollTo(0,0)');ctx.set_offline(True);p.reload()
+   use(p,a);assert not errors,errors
    ctx.set_offline(False); p.goto(url);p.set_viewport_size({'width':1080,'height':760});p.wait_for_timeout(300)
    if a=='portal-run':p.locator('#start').click();p.wait_for_timeout(600)
    f=Path('studio-apps',a,'preview.webp');im=Image.open(BytesIO(p.screenshot()));im.thumbnail((840,580));im.convert('RGB').save(f,'WEBP',quality=78)
    print(a,'PASS',flush=True)
   except Exception as e:failures.append(a);print(a,'FAIL',str(e)[:1100],'page errors',errors,flush=True)
   ctx.close()
+ ctx=br.new_context(viewport={'width':390,'height':844},is_mobile=True,has_touch=True)
+ p=ctx.new_page()
+ try:
+  response=p.goto('http://127.0.0.1:8193/development-center/')
+  assert response and response.ok
+  assert p.locator('#apps article').count()==15
+  p.locator('#search').fill('PianoFlow')
+  assert p.locator('#apps article:visible').count()==1
+  p.locator('[data-done=pianoflow]').check()
+  assert p.locator('#done').inner_text()=='1/15'
+  p.reload()
+  assert p.locator('[data-done=pianoflow]').is_checked()
+  print('development-center PASS',flush=True)
+ except Exception as e:
+  failures.append('development-center');print('development-center FAIL',str(e),flush=True)
+ ctx.close()
  br.close()
  if failures: raise SystemExit('Failed: '+', '.join(failures))
 

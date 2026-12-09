@@ -24,4 +24,18 @@ Die statischen Seiten benötigen keinen Build-Schritt. Repository klonen und üb
 
 ## Qualitätssicherung
 
-Der [Browser-Test](./studio-apps/checks/browser.py) deckt neun App-Hauptfunktionen ab. Die Live-Verfügbarkeit und weitere Funktionen sind gesondert zu prüfen. Einige Apps verwenden lokale Speicherung statt Cloud-Synchronisierung.
+Der [Browser-Test](./studio-apps/checks/browser.py) enthält Prüfungen für 15 Apps und das Development Center. Der letzte bestätigte erfolgreiche Lauf deckte neun App-Hauptfunktionen ab. Die Live-Verfügbarkeit und weitere Funktionen sind gesondert zu prüfen. Einige Apps verwenden lokale Speicherung statt Cloud-Synchronisierung.
+
+## Eigenständige App-Repositories
+
+- [pianoflow-ai](https://github.com/larajacqueline-volkmer/pianoflow-ai) · [Live-Demo](https://larajacqueline-volkmer.github.io/studio-apps/pianoflow/)
+- [chess-strategic-by-ljv](https://github.com/larajacqueline-volkmer/chess-strategic-by-ljv) · [Live-Demo](https://larajacqueline-volkmer.github.io/studio-apps/chess-strategic/)
+- [portal-run-by-ljv](https://github.com/larajacqueline-volkmer/portal-run-by-ljv) · [Live-Demo](https://larajacqueline-volkmer.github.io/studio-apps/portal-run/)
+- [mindmap-studio](https://github.com/larajacqueline-volkmer/mindmap-studio) · [Live-Demo](https://larajacqueline-volkmer.github.io/studio-apps/mindmap/)
+- [vicara](https://github.com/larajacqueline-volkmer/vicara) · [Live-Demo](https://larajacqueline-volkmer.github.io/studio-apps/vocara/)
+- [studytown-3d](https://github.com/larajacqueline-volkmer/studytown-3d) · [Live-Demo](https://larajacqueline-volkmer.github.io/studio-apps/studytown3d/)
+- [flow-focus-timer](https://github.com/larajacqueline-volkmer/flow-focus-timer) · [Live-Demo](https://larajacqueline-volkmer.github.io/studio-apps/focus-timer/)
+- [vocabit](https://github.com/larajacqueline-volkmer/vocabit) · [Live-Demo](https://larajacqueline-volkmer.github.io/studio-apps/vocabit/)
+- [block-adventure](https://github.com/larajacqueline-volkmer/block-adventure) · [Live-Demo](https://larajacqueline-volkmer.github.io/studio-apps/block-adventure/)
+
+Die neun neuen Repositories enthalten zusammen 127 anhand von Git-Hashes überprüfte Originaldateien. Das zentrale App Studio bleibt die veröffentlichte Referenz; Änderungen an den Kopien müssen bewusst abgeglichen werden.

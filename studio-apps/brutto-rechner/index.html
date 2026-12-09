@@ -12,7 +12,7 @@
     h2 { font-size: 19px; margin: 0 0 12px; }
     p { line-height: 1.52; }
     .panel { background: white; border: 1px solid #c5d5de; border-radius: 12px; padding: 20px; margin: 18px 0; }
-    .fields, .results { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+    .fields, .results { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 14px; }
     label { display: block; font-size: 14px; font-weight: 650; }
     input, select { margin-top: 5px; width: 100%; padding: 8px; border: 1px solid #879fac; border-radius: 5px; color: inherit; background: white; font: inherit; }
     input:focus, select:focus { outline: 2px solid #136a84; outline-offset: 2px; }
@@ -26,8 +26,8 @@
 </head>
 <body>
 <main><h1>Brutto-Stundenlohnrechner</h1><p>Rechne Stundenlohn und Wochenstunden in durchschnittliches Monats- und Jahresbrutto um.</p>
-<section class="panel" aria-labelledby="input-title"><h2 id="input-title">Dein Rechenbeispiel</h2><form class="fields" id="inputs"><label>Stunden pro Woche<input id="hours" type="number" min="0" max="168" step="0.01" required value="25"></label><label>Bruttostundenlohn in €<input id="wage" type="number" min="0" max="10000" step="0.01" required value="20"></label></form></section>
-<section class="panel" aria-labelledby="result-title"><h2 id="result-title">Ergebnis</h2><div class="results" aria-live="polite"><div class="result"><p>Brutto pro Monat (Durchschnitt)</p><output id="monthly">–</output></div><div class="result"><p>Brutto pro Jahr</p><output id="annual">–</output></div></div><p class="small" id="status"></p></section>
+<section class="panel" aria-labelledby="input-title"><h2 id="input-title">Dein Rechenbeispiel</h2><form class="fields" id="inputs"><label>Stunden pro Woche<input id="hours" inputmode="decimal" type="number" min="0" max="168" step="0.01" required value="25"></label><label>Bruttostundenlohn in €<input id="wage" inputmode="decimal" type="number" min="0" max="10000" step="0.01" required value="20"></label></form></section>
+<section class="panel" aria-labelledby="result-title"><h2 id="result-title">Ergebnis</h2><div class="results" aria-live="polite"><div class="result"><p>Brutto pro Monat (Durchschnitt)</p><output id="monthly">–</output></div><div class="result"><p>Brutto pro Jahr</p><output id="annual">–</output></div></div><p class="small" id="status" role="status"></p></section>
 <p class="small">Rechenbasis: Wochenstunden × Stundenlohn × 52 Wochen; Monatsbrutto = Jahresbrutto ÷ 12. Ohne Steuern, Sozialabgaben, Zuschläge und Sonderzahlungen. Der Rechner speichert keine Eingaben.</p><p><a href="../">Zum App Studio</a></p></main>
 <script>
 const get=id=>document.getElementById(id); const form=get('inputs'); const eur=new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR'});
