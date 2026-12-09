@@ -9,6 +9,8 @@ Persönliches Webportfolio und Sammlung interaktiver Webanwendungen.
 - [App Studio](https://larajacqueline-volkmer.github.io/studio-apps/) · 15 Anwendungen
 - [App-Verzeichnis](./studio-apps/README.md) und [dokumentierter Teststand](./studio-apps/STATUS.md)
 
+- [LJV Development Center](https://larajacqueline-volkmer.github.io/development-center/) · Projektübersicht, Teststand und lokale Prüfliste
+
 ## Weitere Repositories
 
 - [Memoria](https://github.com/larajacqueline-volkmer/memoria-by-ljv)
