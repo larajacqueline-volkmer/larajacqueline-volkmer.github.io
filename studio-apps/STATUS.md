@@ -40,3 +40,10 @@ Die Kamera-Initialisierung und defekten Bibliotheksverweise der Vorlage wurden k
 Chess fängt nun beschädigte gespeicherte Listen ab. Piano pausiert bei Wechsel der App in den Hintergrund.
 
 Ein eigenständiges AI-Chatbot-Projekt konnte aus den bisherigen Suchtreffern nicht eindeutig bestimmt werden. Ein Dateiname oder Projektlink wird für die Zuordnung benötigt. Die Brain App ist laut ihren Quelldaten ein lokaler Wissensbereich und wurde nicht als Chatbot veröffentlicht.
+
+
+## Aktualisierung vom 9. Dezember 2026
+
+15 App-Einstiegsseiten sind im Hauptbranch vorhanden. Der [Browser-Testlauf](https://github.com/larajacqueline-volkmer/larajacqueline-volkmer.github.io/actions/runs/48388334776) meldet PASS für PianoFlow, Chess Strategic, Portal Run, Memoria, Vicara, Mindmap, StudyTown 3D, Focus Timer und Vocabit. Ein vorheriger Schach-Touch-Test scheiterte mit Timeout. Die sechs weiteren Apps haben noch keine bestätigten Hauptfunktionstests. Das [Pages-Deployment](https://github.com/larajacqueline-volkmer/larajacqueline-volkmer.github.io/actions/runs/48388333118) war erfolgreich. Ein erneuter direkter Live-Abruf von App Studio und beiden Portfolio-Versionen war nicht möglich.
+
+Die Code-Suche fand in Google Drive und OneDrive weitere Kandidaten zu vorhandenen Projektfamilien. Namens- und Größenübereinstimmungen sind kein Beweis identischer Inhalte; es wurde nichts gelöscht oder durch ungeprüfte Archive ersetzt. Private Cloud-Pfade werden nicht veröffentlicht. Das [Development Center](../development-center/) hält den dokumentierten Status und eine lokale persönliche Prüfliste getrennt.
