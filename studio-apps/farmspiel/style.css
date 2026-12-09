@@ -1,0 +1,16 @@
+:root{color-scheme:dark;--bg:#122a25;--card:#203d34;--text:#f4f3e7;--muted:#bad4c4;--accent:#ead692}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#10251f,#19392f);color:var(--text);font:1rem/1.5 system-ui,sans-serif;min-height:100vh}
+main{width:min(920px,100%);margin:auto;padding:clamp(16px,5vw,52px)}a{color:var(--accent)}header{padding:24px 0}.tag,small{color:var(--muted);letter-spacing:.04em}
+h1{font-size:clamp(2.5rem,9vw,5rem);line-height:1;margin:.1em 0;letter-spacing:-.06em}h2{font-size:1.15rem;margin-bottom:.6em}
+.stats,.seeds,.plots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stats div,button{padding:.75rem;border-radius:.9rem;background:var(--card);border:1px solid #587b6c;text-align:start}
+.stats strong{display:block;font-size:1.35rem}
+button{color:var(--text);font:inherit;cursor:pointer;min-height:44px}
+button:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.seeds button[aria-pressed=true]{border:2px solid var(--accent)}
+.seed-detail,.plot-detail{color:var(--muted);display:block;font-size:.78rem}
+.plots button{aspect-ratio:1.33;background:#3b4b30;font-weight:650}
+.plots button[data-state=ready]{border-color:#e4c770;background:#415738}
+#message{min-height:1.5em;color:var(--accent)}
+footer{color:var(--muted);font-size:.875rem}
+@media(max-width:440px){.plots{grid-template-columns:repeat(2,minmax(0,1fr))}.seeds{grid-template-columns:1fr}}
