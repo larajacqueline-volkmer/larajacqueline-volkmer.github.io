@@ -12,14 +12,16 @@
   <style>
     .studio-tools { display:flex; flex-wrap:wrap; gap:.3rem 1.15rem; align-items:center; margin:0 0 1rem; }
     .studio-link { font-weight:600; text-decoration:underline; text-underline-offset:.18em; }
-    .studio-banner { margin:0 0 1.25rem; }
+    .studio-shop-note { border-top:1px solid var(--border); padding:14px 0 4px; font-size:.875rem; }
+    .studio-shop-note p { margin:.25rem 0; }
+    .studio-shop-note strong { color:var(--text); }
     .studio-cards { padding:0; grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr)); }
     .studio-card { display:block; min-width:0; padding:0; overflow:hidden; color:var(--text); text-decoration:none; }
     .studio-card:hover { text-decoration:none; border-color:var(--brand); }
     .studio-card img { width:100%; aspect-ratio:1.55; object-fit:cover; object-position:top; background:var(--bg); }
     .studio-card article { padding:16px; }
     .studio-card h2 { margin:.25rem 0 0; overflow-wrap:anywhere; }
-    .studio-card small,.studio-banner small { color:var(--brand); font-weight:600; }
+    .studio-card small { color:var(--brand); font-weight:600; }
     .studio-card:focus-visible,.studio-link:focus-visible,.main-nav a:focus-visible {
       outline:2px solid var(--brand); outline-offset:3px;
     }
@@ -58,7 +60,7 @@
       <a class="studio-link" href="https://github.com/larajacqueline-volkmer">GitHub-Profil</a>
       <a class="studio-link" href="../lara-jv-digital/">Lara JV digital</a>
     </p>
-    <aside aria-label="Lernpaket" class="card studio-banner"><small>NEU · DIGITALES LERNPAKET</small><h2>LJV Study Sprint Kit</h2><p>Sieben Tage strukturiertes Lernen, sechs kopierbare Arbeitsvorlagen und vier kostenlose Webapps. Digitaler Leitfaden für 7,90 €.</p><p><a class="studio-link" href="https://laravolkmer.gumroad.com/l/study-sprint-kit" target="_blank" rel="noopener noreferrer">Lernpaket ansehen ↗</a></p><p><a class="studio-link" href="https://laravolkmer.gumroad.com/l/flow-focus-timer" target="_blank" rel="noopener noreferrer">Kostenlose Apps freiwillig unterstützen ↗</a></p></aside>
+    
     <section class="portfolio-showcase showcase-section" aria-labelledby="studio-cards-title"><div class="showcase-section-head"><div><p class="showcase-kicker">15 Anwendungen</p><h2 id="studio-cards-title">Alle Apps ausprobieren</h2></div></div><div class="showcase-grid"><article class="showcase-card">
   <a href="memoria/" class="showcase-card-link" aria-label="Memoria öffnen">
     <img src="memoria/preview.webp" width="960" height="620" alt="" loading="lazy" decoding="async">
@@ -149,6 +151,7 @@
     <div class="showcase-card-copy"><p class="showcase-kicker">Spiel</p><h3>Farmspiel</h3><p>Beete bepflanzen, ernten und den Garten mit lokalem Fortschritt ausbauen.</p><span class="showcase-open">Projekt öffnen <span aria-hidden="true">↗</span></span></div>
   </a>
 </article></div></section>
+    <aside class="studio-shop-note" aria-label="Hinweis zum Lernpaket"><p><strong>LJV Study Sprint Kit</strong> <span>· Verkauf derzeit pausiert</span></p><p><a class="studio-link" href="https://laravolkmer.gumroad.com/l/study-sprint-kit" target="_blank" rel="noopener noreferrer">Infos zum Lernpaket</a> <span aria-hidden="true">·</span> <a class="studio-link" href="https://laravolkmer.gumroad.com/l/flow-focus-timer" target="_blank" rel="noopener noreferrer">Zum Flow Focus Timer auf Gumroad</a></p></aside>
   </main>
   <footer role="contentinfo">
     <p>
