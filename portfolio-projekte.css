@@ -1,0 +1,29 @@
+/* Bebilderter Projektkatalog, nur Startseite und Apps von LJV. */
+.portfolio-showcase{--showcase-plum:#6f4bb8;--showcase-ink:#291d37;--showcase-muted:#5e506c;line-height:1.55}
+.portfolio-showcase *{box-sizing:border-box}
+.showcase-intro,.showcase-section{border-radius:1.2rem;padding:clamp(16px,3vw,34px);margin-bottom:1.4rem}
+.showcase-intro{background:linear-gradient(125deg,#2c1f3b,#322447 57%,#232743);color:#fff}
+.showcase-intro>p:not(.showcase-kicker){color:#e8dff8;margin:.2rem 0 .75rem}
+.showcase-intro h2,.showcase-section h2{font-size:clamp(1.75rem,4vw,2.7rem);margin:.1rem 0 .3rem}
+.showcase-kicker{font-weight:700;font-size:.73rem;letter-spacing:.07em;color:#573783;text-transform:uppercase;margin:0}
+.showcase-intro>.showcase-kicker{color:#e8c9ff}
+.showcase-section{background:#eee7f5;border:1px solid #e6dcef}
+.showcase-section[id]{scroll-margin-top:1rem}
+.showcase-section-head{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:.8rem;margin:0 0 1rem}
+.showcase-section-head p:not(.showcase-kicker){color:#5e506c;margin:.15rem 0}
+.showcase-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:clamp(12px,2vw,20px)}
+.showcase-featured{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:1.1rem}
+.showcase-card{margin:0;min-width:0;background:#fff;color:#2a2333;border:1px solid #ded5ea;border-radius:16px;box-shadow:0 6px 21px rgba(58,31,86,.12);overflow:hidden}
+.showcase-card-link{display:block;height:100%;color:#2a2333;text-decoration:none}
+.showcase-card-link:hover{color:#2a2333;text-decoration:none;background:#fbf8ff}
+.showcase-card-link:focus-visible{outline:3px solid #6f4bb8;outline-offset:-3px}
+.showcase-card img{width:100%;max-width:none;aspect-ratio:1.54;object-fit:contain;background:#2e233a;display:block;height:auto}
+.showcase-card-copy{padding:14px 15px 16px}
+.showcase-card h3{margin:.22rem 0;font-size:clamp(1.28rem,2vw,1.55rem);overflow-wrap:anywhere;line-height:1.1}
+.showcase-card-copy p:not(.showcase-kicker){font-size:.875rem;line-height:1.45;color:#5e506c;margin:.35rem 0 .65rem}
+.showcase-open{font-weight:700;color:#58348e;font-size:.84rem;display:inline-block}
+.showcase-links{display:flex;flex-wrap:wrap;gap:.4rem .8rem;margin:.75rem 0}
+.showcase-links a,.showcase-pill{font-weight:700;color:#58348e;text-decoration:underline;text-underline-offset:.18em;font-size:.88rem}
+.showcase-intro .showcase-links a{color:#f4dafd}
+.showcase-pill{display:inline-block;background:#fff;padding:.55rem .85rem;border:1px solid #ded5ea;border-radius:999px}
+@media(max-width:620px){.showcase-featured{grid-template-columns:minmax(0,1fr)}.showcase-intro,.showcase-section{padding:14px}.showcase-section-head{align-items:flex-start}}

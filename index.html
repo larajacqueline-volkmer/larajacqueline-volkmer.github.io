@@ -4,13 +4,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Portfolio – Lara Jacqueline Volkmer</title>
+  <title>Lara Jacqueline Volkmer · Frontend, UX/UI &amp; Web-Apps</title>
+  <meta name="description" content="Ausgewählte Webprojekte und selbst entwickelte Apps von Lara Jacqueline Volkmer. MindBridge, Memoria und weitere Live-Demos.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Lara Jacqueline Volkmer · Frontend &amp; UX/UI">
+  <meta property="og:description" content="Von MindBridge bis Memoria: Webprojekte und selbst entwickelte Apps direkt ansehen.">
+  <meta property="og:url" content="https://larajacqueline-volkmer.github.io/">
+  <meta property="og:image" content="https://larajacqueline-volkmer.github.io/images/vorschau-mindbridge.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
   <meta name="theme-color" content="#6f4bb8">
 <link rel="stylesheet" href="portfolio-header.css">
+  <link rel="stylesheet" href="portfolio-projekte.css">
 </head>
 <body>
   <a class="skip-link" href="#maincontent">Zum Inhalt springen</a>
@@ -18,16 +25,15 @@
     <div class="hero-content-with-image portfolio-header-inner">
       <img src="images/lara-profil-2026.webp" alt="Portrait von Lara Jacqueline Volkmer" class="portrait-thumbnail portfolio-portrait" width="120" height="120" fetchpriority="high" decoding="async">
       <h1 class="portfolio-header-title">Lara Jacqueline Volkmer</h1>
-      <p class="subtitle">Medieninformatik &amp; KI-Kunst in moderner Ästhetik</p>
+      <p class="subtitle">Frontend, UX/UI &amp; selbst entwickelte Web-Apps</p>
       <a href="contact.html" class="cta-button">Kontakt aufnehmen</a>
-      <a href="studio-apps/" class="cta-button">App Studio entdecken</a>
-      <a href="https://laravolkmer.gumroad.com/" class="cta-button" rel="noopener noreferrer" target="_blank">Digitaler Shop</a>
+      <a href="#apps" class="cta-button">Apps ansehen</a>
     </div>
   </header>
 
   <nav class="main-nav portfolio-nav" role="navigation" aria-label="Hauptnavigation">
     <a href="index.html" class="active" aria-current="page">Home</a>
-    <a href="studio-apps/">App Studio</a>
+    <a href="studio-apps/">Apps von LJV</a>
     <a href="development-center/">Development Center</a>
     <a href="lara-jv-digital/">Digitales Portfolio</a>
     <a href="about.html">Über mich</a>
@@ -42,10 +48,129 @@
     <a href="widerruf.html">Widerruf</a>
   </nav>
 
-  <main class="content" id="maincontent" tabindex="-1">
-    <h2>Webanwendungen und digitale Projekte</h2>
-    <p>Entdecke Lernanwendungen, Spiele, Produktivitätstools und weitere interaktive Webprojekte im <a href="studio-apps/">App Studio</a>.</p>
-  </main>
+  <main class="content portfolio-showcase" id="maincontent" tabindex="-1">
+  <section class="showcase-intro" aria-labelledby="featured-title">
+    <p class="showcase-kicker">Gestaltung · Code · Interaktion</p>
+    <h2 id="featured-title">Ausgewählte Projekte</h2>
+    <p>Ich gestalte und programmiere digitale Produkte. Hier kannst du sie direkt ausprobieren.</p>
+    <div class="showcase-links" aria-label="Weitere Links"><a href="LebenslaufLJV/">Lebenslauf</a><a href="https://github.com/larajacqueline-volkmer">GitHub</a><a href="https://www.linkedin.com/in/lara-jacqueline-volkmer-aa9067254/">LinkedIn</a><a href="contact.html">Kontakt</a></div>
+    <div class="showcase-grid showcase-featured"><article class="showcase-card">
+  <a href="mindbridge-website/" class="showcase-card-link" aria-label="MindBridge öffnen">
+    <img src="images/vorschau-mindbridge.webp" width="960" height="620" alt="" fetchpriority="high" decoding="async">
+    <div class="showcase-card-copy"><p class="showcase-kicker">Webdesign & Frontend</p><h3>MindBridge</h3><p>Responsive Website für eine fiktive Technologiemarke. Von der Konzeption bis zum funktionierenden Frontend. Bewertet mit 94 von 100 Punkten.</p><span class="showcase-open">Projekt öffnen <span aria-hidden="true">↗</span></span></div>
+  </a>
+</article>
+<article class="showcase-card">
+  <a href="studio-apps/memoria/" class="showcase-card-link" aria-label="Memoria öffnen">
+    <img src="studio-apps/memoria/preview.webp" width="960" height="620" alt="" fetchpriority="high" decoding="async">
+    <div class="showcase-card-copy"><p class="showcase-kicker">UX/UI & Lern-App</p><h3>Memoria</h3><p>Lernkarten in Decks organisieren, im eigenen Tempo lernen und den Fortschritt sehen.</p><span class="showcase-open">Projekt öffnen <span aria-hidden="true">↗</span></span></div>
+  </a>
+</article></div>
+  </section>
+  <section class="showcase-section" id="apps" aria-labelledby="app-overview">
+    <div class="showcase-section-head"><div><p class="showcase-kicker">15 Anwendungen · direkt im Browser</p><h2 id="app-overview">Apps von LJV</h2><p>Selbst entwickelte Web-Apps zum Lernen, Spielen und Organisieren.</p></div><a href="studio-apps/" class="showcase-pill">Zur eigenen App-Übersicht</a></div>
+    <div class="showcase-grid"><article class="showcase-card">
+  <a href="studio-apps/pianoflow/" class="showcase-card-link" aria-label="PianoFlow AI öffnen">
+    <img src="studio-apps/pianoflow/preview.webp" width="960" height="620" alt="" loading="lazy" decoding="async">
+    <div class="showcase-card-copy"><p class="showcase-kicker">Musik</p><h3>PianoFlow AI</h3><p>Am Touch-Piano spielen und Melodien mit regelbarem Tempo üben.</p><span class="showcase-open">Projekt öffnen <span aria-hidden="true">↗</span></span></div>
+  </a>
+</article>
+<article class="showcase-card">
+  <a href="studio-apps/chess-strategic/" class="showcase-card-link" aria-label="Chess Strategic öffnen">
+    <img src="studio-apps/chess-strategic/preview.webp" width="960" height="620" alt="" loading="lazy" decoding="async">
+    <div class="showcase-card-copy"><p class="showcase-kicker">Strategie</p><h3>Chess Strategic</h3><p>Schachzüge ausprobieren, Stellungen erkunden und Strategien nachschlagen.</p><span class="showcase-open">Projekt öffnen <span aria-hidden="true">↗</span></span></div>
+  </a>
+</article>
+<article class="showcase-card">
+  <a href="studio-apps/portal-run/" class="showcase-card-link" aria-label="Portal Run öffnen">
+    <img src="studio-apps/portal-run/preview.webp" width="960" height="620" alt="" loading="lazy" decoding="async">
+    <div class="showcase-card-copy"><p class="showcase-kicker">Arcade</p><h3>Portal Run</h3><p>Lara durch das Portal steuern und fallenden Blöcken ausweichen.</p><span class="showcase-open">Projekt öffnen <span aria-hidden="true">↗</span></span></div>
+  </a>
+</article>
+<article class="showcase-card">
+  <a href="studio-apps/mindmap/" class="showcase-card-link" aria-label="Mindmap Studio öffnen">
+    <img src="studio-apps/mindmap/preview.webp" width="960" height="620" alt="" loading="lazy" decoding="async">
+    <div class="showcase-card-copy"><p class="showcase-kicker">Ideen</p><h3>Mindmap Studio</h3><p>Gedanken als verbundene Knoten zeichnen und die Karte lokal weiterschreiben.</p><span class="showcase-open">Projekt öffnen <span aria-hidden="true">↗</span></span></div>
+  </a>
+</article>
+<article class="showcase-card">
+  <a href="studio-apps/vocara/" class="showcase-card-link" aria-label="Vicara öffnen">
+    <img src="studio-apps/vocara/preview.webp" width="960" height="620" alt="" loading="lazy" decoding="async">
+    <div class="showcase-card-copy"><p class="showcase-kicker">Sprachen</p><h3>Vicara</h3><p>Eigene Vokabeln erfassen und mit wendbaren Lernkarten üben.</p><span class="showcase-open">Projekt öffnen <span aria-hidden="true">↗</span></span></div>
+  </a>
+</article>
+<article class="showcase-card">
+  <a href="studio-apps/studytown3d/" class="showcase-card-link" aria-label="StudyTown 3D öffnen">
+    <img src="studio-apps/studytown3d/preview.webp" width="960" height="620" alt="" loading="lazy" decoding="async">
+    <div class="showcase-card-copy"><p class="showcase-kicker">Studium</p><h3>StudyTown 3D</h3><p>Module als Gebäude erkunden, Notizen und Checklisten lokal speichern.</p><span class="showcase-open">Projekt öffnen <span aria-hidden="true">↗</span></span></div>
+  </a>
+</article>
+<article class="showcase-card">
+  <a href="studio-apps/focus-timer/" class="showcase-card-link" aria-label="Flow Focus Timer öffnen">
+    <img src="studio-apps/focus-timer/preview.webp" width="960" height="620" alt="" loading="lazy" decoding="async">
+    <div class="showcase-card-copy"><p class="showcase-kicker">Fokus</p><h3>Flow Focus Timer</h3><p>Eine Fokuszeit wählen, pausieren und abgeschlossene Sitzungen zählen.</p><span class="showcase-open">Projekt öffnen <span aria-hidden="true">↗</span></span></div>
+  </a>
+</article>
+<article class="showcase-card">
+  <a href="studio-apps/vocabit/" class="showcase-card-link" aria-label="Vocabit öffnen">
+    <img src="studio-apps/vocabit/preview.webp" width="960" height="620" alt="" loading="lazy" decoding="async">
+    <div class="showcase-card-copy"><p class="showcase-kicker">Sprachen</p><h3>Vocabit</h3><p>Übersetzungen eintippen, eigene Wortpaare ergänzen und mit jeder richtigen Antwort XP sammeln.</p><span class="showcase-open">Projekt öffnen <span aria-hidden="true">↗</span></span></div>
+  </a>
+</article>
+<article class="showcase-card">
+  <a href="studio-apps/snake/" class="showcase-card-link" aria-label="Snake by LJV öffnen">
+    <img src="studio-apps/snake/preview.webp" width="960" height="620" alt="" loading="lazy" decoding="async">
+    <div class="showcase-card-copy"><p class="showcase-kicker">Arcade</p><h3>Snake by LJV</h3><p>Mit Tastatur oder Touch spielen, pausieren und den Bestwert lokal halten.</p><span class="showcase-open">Projekt öffnen <span aria-hidden="true">↗</span></span></div>
+  </a>
+</article>
+<article class="showcase-card">
+  <a href="studio-apps/brutto-rechner/" class="showcase-card-link" aria-label="Brutto-Stundenlohnrechner öffnen">
+    <img src="studio-apps/brutto-rechner/preview.webp" width="960" height="620" alt="" loading="lazy" decoding="async">
+    <div class="showcase-card-copy"><p class="showcase-kicker">Rechner</p><h3>Brutto-Stundenlohnrechner</h3><p>Aus Stundenlohn und Wochenstunden Monats- und Jahresbrutto schätzen.</p><span class="showcase-open">Projekt öffnen <span aria-hidden="true">↗</span></span></div>
+  </a>
+</article>
+<article class="showcase-card">
+  <a href="studio-apps/block-adventure/" class="showcase-card-link" aria-label="Block Adventure öffnen">
+    <img src="studio-apps/block-adventure/preview.webp" width="960" height="620" alt="" loading="lazy" decoding="async">
+    <div class="showcase-card-copy"><p class="showcase-kicker">Arcade</p><h3>Block Adventure</h3><p>Erreiche den obersten Block in 100 Leveln, mit Touchsteuerung und lokalem Fortschritt.</p><span class="showcase-open">Projekt öffnen <span aria-hidden="true">↗</span></span></div>
+  </a>
+</article>
+<article class="showcase-card">
+  <a href="studio-apps/study-demo/" class="showcase-card-link" aria-label="Studienübersicht · Demo öffnen">
+    <img src="studio-apps/study-demo/preview.webp" width="960" height="620" alt="" loading="lazy" decoding="async">
+    <div class="showcase-card-copy"><p class="showcase-kicker">Studium</p><h3>Studienübersicht · Demo</h3><p>Beispielmodule filtern, eigene Module hinzufügen und ECTS-Fortschritt sehen.</p><span class="showcase-open">Projekt öffnen <span aria-hidden="true">↗</span></span></div>
+  </a>
+</article>
+<article class="showcase-card">
+  <a href="studio-apps/brain-app/" class="showcase-card-link" aria-label="Brain App öffnen">
+    <img src="studio-apps/brain-app/preview.webp" width="960" height="620" alt="" loading="lazy" decoding="async">
+    <div class="showcase-card-copy"><p class="showcase-kicker">Wissen</p><h3>Brain App</h3><p>Notizen und Code sammeln und mit einer Mindmap Zusammenhänge festhalten.</p><span class="showcase-open">Projekt öffnen <span aria-hidden="true">↗</span></span></div>
+  </a>
+</article>
+<article class="showcase-card">
+  <a href="studio-apps/farmspiel/" class="showcase-card-link" aria-label="Farmspiel öffnen">
+    <img src="studio-apps/farmspiel/preview.webp" width="960" height="620" alt="" loading="lazy" decoding="async">
+    <div class="showcase-card-copy"><p class="showcase-kicker">Spiel</p><h3>Farmspiel</h3><p>Beete bepflanzen, ernten und den Garten mit lokalem Fortschritt ausbauen.</p><span class="showcase-open">Projekt öffnen <span aria-hidden="true">↗</span></span></div>
+  </a>
+</article></div>
+  </section>
+  <section class="showcase-section" aria-labelledby="website-title">
+    <div class="showcase-section-head"><div><p class="showcase-kicker">Weitere Webprojekte</p><h2 id="website-title">Kreative Experimente</h2></div></div>
+    <div class="showcase-grid"><article class="showcase-card">
+  <a href="neon-block-jump-by-ljv/" class="showcase-card-link" aria-label="Neon Block Jump öffnen">
+    <img src="images/vorschau-neon-block-jump.webp" width="960" height="620" alt="" loading="lazy" decoding="async">
+    <div class="showcase-card-copy"><p class="showcase-kicker">Interaktion & p5.js</p><h3>Neon Block Jump</h3><p>Eigenes Plattformspiel mit Tastatur- und Touchsteuerung.</p><span class="showcase-open">Projekt öffnen <span aria-hidden="true">↗</span></span></div>
+  </a>
+</article>
+<article class="showcase-card showcase-digital">
+  <a href="lara-jv-digital/" class="showcase-card-link" aria-label="Lara JV digital öffnen">
+    <img src="images/vorschau-lara-jv-digital.webp" width="960" height="620" alt="" loading="lazy" decoding="async">
+    <div class="showcase-card-copy"><p class="showcase-kicker">Digitale Ausstellung</p><h3>Lara JV digital</h3><p>Interaktive Galerie für KI-Kunst, Design und eigene Webprojekte.</p><span class="showcase-open">Website öffnen <span aria-hidden="true">↗</span></span></div>
+  </a>
+</article></div>
+    <div class="showcase-links" aria-label="Weitere Links"><a href="LebenslaufLJV/">Lebenslauf</a><a href="https://github.com/larajacqueline-volkmer">GitHub</a><a href="https://www.linkedin.com/in/lara-jacqueline-volkmer-aa9067254/">LinkedIn</a><a href="contact.html">Kontakt</a></div>
+  </section>
+</main>
 
   <footer role="contentinfo">
     <p><a href="impressum.html">Impressum</a> | <a href="datenschutz.html">Datenschutz</a> | <a href="agb.html">AGB</a> | <a href="widerruf.html">Widerruf</a></p>
