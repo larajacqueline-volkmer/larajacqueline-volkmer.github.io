@@ -1,6 +1,14 @@
 <!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#6f4bb8"><meta name="description" content="Öffentliche Projektübersicht von Lara JV digital"><title>LJV Development Center</title><link rel="stylesheet" href="../style.css">
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#6f4bb8"><meta name="color-scheme" content="only light"><meta name="description" content="Öffentliche Projektübersicht von Lara JV digital"><title>LJV Development Center</title><link rel="stylesheet" href="../style.css">
 <style>
+/* Erzwingt dieselbe helle Oberfläche wie auf den Portfolio-Seiten. */
+:root{color-scheme:light;color-scheme:only light}
+body.development-center-page{margin:0;background:#f5f2f7;color:#2a2333;line-height:1.6;font-family:"Poppins",system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial,sans-serif}
+body.development-center-page .dc-content{background:#f5f2f7;color:#2a2333;font-family:inherit}
+body.development-center-page .dc-content h2,body.development-center-page .dc-content h3{color:#2a2333;font-family:"Rajdhani",system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial,sans-serif}
+body.development-center-page .dc-content p,body.development-center-page .dc-content #count{color:#6d5d7f}
+body.development-center-page .dc-content a{color:#6f4bb8}
+body.development-center-page .dc-content :is(.metric,article,.panel){background:#ffffff;color:#2a2333}
 .dc-content{padding:0 12px 28px}
 .dc-content .top,.dc-content .links,.dc-content .toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:.55rem .85rem}
 .dc-content .top{justify-content:space-between}
@@ -30,7 +38,7 @@
 #notice{min-height:1.5em}
 </style><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../portfolio-header.css">
-</head><body>
+</head><body class="development-center-page">
 <header class="portfolio-header" aria-label="Portfolio-Header">
   <div class="portfolio-header-inner">
     <img src="../images/lara-profil-2026.webp" alt="Porträt von Lara Jacqueline Volkmer" class="portrait-thumbnail portfolio-portrait" width="120" height="120" fetchpriority="high" decoding="async">
