@@ -1,6 +1,33 @@
 <!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101522"><meta name="description" content="Öffentliche Projektübersicht von Lara JV digital"><title>LJV Development Center</title><style>
-*{box-sizing:border-box}body{margin:0;background:#101522;color:#edf1f8;font:16px/1.55 system-ui,sans-serif}main{max-width:1250px;margin:auto;padding:clamp(16px,5vw,58px)}a{color:#91e7dd;text-underline-offset:4px}header,.top,.links,.toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap}header{justify-content:space-between}h1{font-size:clamp(38px,7vw,72px);line-height:1.04;letter-spacing:-.055em;margin:40px 0 14px}h2{margin:35px 0 14px}h3{margin:10px 0}p{color:#b8c5d6}small{color:#a7b8cb}.metrics,.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(255px,100%),1fr));gap:14px}.metric,article,.panel{background:#1a2333;border:1px solid #35445c;border-radius:16px;padding:18px}.metric strong{display:block;font-size:33px}.top{justify-content:space-between}.pill{font-size:12px;padding:4px 8px;border-radius:20px;white-space:nowrap}.pass{background:#16413b;color:#b1fae8}.pending{background:#483923;color:#ffdc9c}input,select,button{font:inherit}input[type=search],select,button{background:#172333;border:1px solid #52647e;color:#edf1f8;padding:10px;border-radius:8px}input[type=search]{flex:1;min-width:170px}button{cursor:pointer}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #91e7dd;outline-offset:3px}.links{margin:15px 0}.check{display:flex;gap:8px;align-items:center;font-size:14px}.check input{width:18px;height:18px;accent-color:#91e7dd}article[hidden]{display:none}.panel li{margin:8px 0}.toolbar{margin:16px 0}footer{margin-top:42px;color:#a7b8cb}#notice{min-height:1.5em}
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#6f4bb8"><meta name="description" content="Öffentliche Projektübersicht von Lara JV digital"><title>LJV Development Center</title><link rel="stylesheet" href="../style.css">
+<style>
+.dc-content{padding:0 12px 28px}
+.dc-content .top,.dc-content .links,.dc-content .toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:.55rem .85rem}
+.dc-content .top{justify-content:space-between}
+.dc-content>.top{margin:0 0 1rem}
+.dc-content h2{margin:1.55rem 0 .65rem}
+.dc-content h3{margin:.65rem 0 .3rem}
+.dc-content a{font-weight:600;text-decoration:underline;text-underline-offset:.18em}
+.dc-content .metrics,.dc-content .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:16px}
+.dc-content .metric,.dc-content article,.dc-content .panel{min-width:0;background:#fff;border:1px solid #ded5ea;border-radius:16px;padding:16px;box-shadow:0 6px 21px rgba(58,31,86,.12);overflow-wrap:anywhere}
+.dc-content small{color:#573783;font-weight:600}
+.dc-content .metric strong{display:block;color:#2a2333;font-family:"Rajdhani",system-ui,sans-serif;font-size:clamp(1.7rem,3vw,2.2rem);line-height:1.2}
+.dc-content .pill{font-size:.72rem;font-weight:600;padding:.24rem .55rem;border-radius:999px}
+.dc-content .pass{background:#e4f4eb;color:#195935}
+.dc-content .pending{background:#fff1d8;color:#704906}
+.dc-content input,.dc-content select,.dc-content button{font:inherit}
+.dc-content input[type=search],.dc-content select,.dc-content button{width:auto;max-width:100%;border:1px solid #ded5ea;background:#fff;color:#2a2333;border-radius:11px;padding:.56rem .75rem;min-height:42px}
+.dc-content input[type=search]{flex:1 1 175px;min-width:min(175px,100%)}
+.dc-content button{background:#6f4bb8;color:white;border-color:#6f4bb8;font-weight:600;cursor:pointer}
+.dc-content .links{margin:.8rem 0;line-height:1.35}
+.dc-content .check{display:flex;align-items:center;gap:8px;font-size:.875rem}
+.dc-content .check input{width:18px;height:18px;flex:0 0 18px;accent-color:#6f4bb8}
+.dc-content :is(a,button,input,select):focus-visible{outline:2px solid #6f4bb8;outline-offset:3px}
+.dc-content article[hidden]{display:none}
+.dc-content .panel li{margin:.4rem 0}
+.dc-content .toolbar{margin:.75rem 0}
+.dc-content #count{margin:0 0 .7rem}
+#notice{min-height:1.5em}
 </style><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../portfolio-header.css">
 </head><body>
@@ -27,9 +54,9 @@
     <a href="../agb.html">AGB</a>
     <a href="../widerruf.html">Widerruf</a>
   </nav>
-<main>
-<div class="top" aria-label="Weitere Links"><a href="../">Lara JV digital</a><nav aria-label="Navigation"><a href="../studio-apps/">App Studio</a> · <a href="https://github.com/larajacqueline-volkmer/">GitHub</a></nav></div>
-<div class="metrics"><div class="metric"><small>App Studio</small><strong>15</strong> Anwendungen</div><div class="metric"><small>Öffentliche Repositories</small><strong>14</strong> öffentliche Repositories</div><div class="metric"><small>Bestandene Hauptfunktionstests</small><strong>9/15</strong> dokumentierter Testlauf</div><div class="metric"><small>Eigene Prüfliste</small><strong id="done">0/15</strong> lokal gespeichert</div></div>
+<main id="maincontent" class="content dc-content">
+<div class="top" aria-label="Weitere Links"><a href="../">Lara JV digital</a><nav aria-label="Navigation"><a href="../studio-apps/">Apps von LJV</a> · <a href="https://github.com/larajacqueline-volkmer/">GitHub</a></nav></div>
+<div class="metrics"><div class="metric"><small>Apps von LJV</small><strong>15</strong> Anwendungen</div><div class="metric"><small>Öffentliche Repositories</small><strong>14</strong> öffentliche Repositories</div><div class="metric"><small>Bestandene Hauptfunktionstests</small><strong>9/15</strong> dokumentierter Testlauf</div><div class="metric"><small>Eigene Prüfliste</small><strong id="done">0/15</strong> lokal gespeichert</div></div>
 <h2>Websites & Repositories</h2><div class="panel"><ul><li><a href="../">Portfolio</a> · <a href="https://github.com/larajacqueline-volkmer/larajacqueline-volkmer.github.io">Quellcode</a></li><li><a href="../lara-jv-digital/">Lara JV digital (GitHub-Kopie)</a> · <a href="https://github.com/larajacqueline-volkmer/larajacqueline-volkmer.github.io/tree/main/lara-jv-digital">Quellcode</a></li><li><a href="https://lara-jv-digital.lovelyfawn.chatgpt.site/">Lara JV digital (Original)</a></li><li><a href="../memoria-by-ljv/">Memoria (separat)</a> · <a href="https://github.com/larajacqueline-volkmer/memoria-by-ljv">Quellcode</a></li><li><a href="../neon-block-jump-by-ljv/">Neon Block Jump</a> · <a href="https://github.com/larajacqueline-volkmer/neon-block-jump-by-ljv">Quellcode</a></li><li><a href="../mindbridge-website/">MindBridge</a> · <a href="https://github.com/larajacqueline-volkmer/mindbridge-website">Quellcode</a></li><li><a href="../LebenslaufLJV/">Lebenslauf LJV</a> · <a href="https://github.com/larajacqueline-volkmer/LebenslaufLJV">Quellcode</a></li></ul><p>GitHub Pages ist für die fünf ursprünglichen Repositories aktiviert. Neun neue Repositories enthalten geprüfte Dateikopien; deren Pages-Aktivierung und Laufzeittests sind offen. Die ChatGPT-Site wurde statisch übertragen; ein erneuter Live-Vergleich war nicht möglich.</p></div>
 <h2>Apps & Prüfaufgaben</h2><div class="toolbar"><input id="search" type="search" placeholder="Anwendung suchen" aria-label="Anwendung suchen"><select id="filter" aria-label="Teststatus filtern"><option value="all">Alle Teststände</option><option value="true">Haupttest bestanden</option><option value="false">Test offen</option></select><button id="export" type="button">Prüfliste exportieren</button></div><p id="count" aria-live="polite">15 Anwendungen</p><div class="grid" id="apps"><article data-id="memoria" data-category="Lernen" data-tested="true"><div class="top"><small>Lernen</small><span class="pill pass">Haupttest bestanden</span></div><h3>Memoria</h3><p>Decks, XP, Offline; OCR und PDF-Zusammenfassung offen</p><div class="links"><a href="../studio-apps/memoria/">App öffnen</a><a href="https://github.com/larajacqueline-volkmer/larajacqueline-volkmer.github.io/tree/main/studio-apps/memoria">Code</a> · <a href="https://github.com/larajacqueline-volkmer/memoria-by-ljv">Eigenes Repository (andere Version)</a></div><label class="check"><input type="checkbox" data-done="memoria"> Eigene Prüfung erledigt</label></article>
 <article data-id="pianoflow" data-category="Musik" data-tested="true"><div class="top"><small>Musik</small><span class="pill pass">Haupttest bestanden</span></div><h3>PianoFlow AI</h3><p>Wiedergabe und Pause geprüft</p><div class="links"><a href="../studio-apps/pianoflow/">App öffnen</a><a href="https://github.com/larajacqueline-volkmer/larajacqueline-volkmer.github.io/tree/main/studio-apps/pianoflow">Code</a> · <a href="https://github.com/larajacqueline-volkmer/pianoflow-ai">Eigenes Repository</a></div><label class="check"><input type="checkbox" data-done="pianoflow"> Eigene Prüfung erledigt</label></article>
