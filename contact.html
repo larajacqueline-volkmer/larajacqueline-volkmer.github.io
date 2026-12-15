@@ -7,28 +7,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kontakt | Lara Jacqueline Volkmer</title>
 
-  <!-- Google Fonts wie auf den anderen Seiten -->
-
-  <meta name="description" content="Auswahl meiner KI-generierten Illustrationen.">
+  <meta name="description" content="Kontakt zu Lara Jacqueline Volkmer über LinkedIn oder Instagram. Projekte und Quellcode auf GitHub.">
   <link rel="stylesheet" href="style.css">
 
   <style>
-    .contact-text {
-      text-align: center;
-      margin-top: 4rem;
-      font-size: 1.2rem;
-      line-height: 1.6;
-    }
-
-    .contact-text a {
-      color: #7b4fe4;
-      font-weight: 600;
-      text-decoration: none;
-    }
-
-    .contact-text a:hover {
-      text-decoration: underline;
-    }
+    .contact-layout { max-inline-size: 41rem; margin-inline: auto; }
+    .contact-intro { line-height: 1.65; }
+    .contact-actions { display: grid; gap: .75rem; margin-block: 1.25rem 1.8rem; }
+    .contact-layout .contact-action { display: flex; flex-direction: column; justify-content: center; gap: .2rem; min-block-size: 3.25rem; box-sizing: border-box; padding: .8rem 1rem; border-radius: .75rem; text-decoration: none; line-height: 1.4; }
+    .contact-layout .contact-action strong { font-size: 1.05rem; }
+    .contact-layout .contact-action span { font-size: .9rem; }
+    .contact-layout .contact-action-primary { background: #e4d7ff; color: #24203c; border: 2px solid #e4d7ff; }
+    .contact-layout .contact-action-secondary { background: #18172d; color: #f0e9ff; border: 2px solid #9082bf; }
+    .contact-layout .contact-action:hover strong { text-decoration: underline; }
+    .contact-layout a:focus-visible { outline: 3px solid #75dcf0; outline-offset: 3px; }
+    .contact-layout .contact-projects-title { font-size: 1.15rem; }
+    .contact-layout .contact-project { display: inline-flex; align-items: center; min-block-size: 44px; }
+    .contact-layout .contact-note { margin-block-start: 1.5rem; font-size: .9rem; line-height: 1.5; }
   </style>
 <link rel="stylesheet" href="portfolio-header.css">
 </head>
@@ -71,19 +66,21 @@
 
   <!-- Inhalt -->
   <main id="maincontent" class="content" role="main">
-<section class="container" aria-label="Kontakt und öffentliche Profile">
-<p>Für Anfragen zu meinem Portfolio, zu Bewerbungen oder einer Zusammenarbeit erreichst du mich per Direktnachricht auf LinkedIn oder Instagram.</p>
-<ul aria-label="Direktnachricht senden">
-<li><strong><a href="https://www.linkedin.com/in/lara-jacqueline-volkmer-aa9067254/">Nachricht auf LinkedIn</a></strong></li>
-<li><strong><a href="https://www.instagram.com/laara.jv/">Nachricht auf Instagram</a></strong></li>
-</ul>
-<h2>Portfolio und Projekte</h2>
-<ul>
-<li><a href="https://github.com/larajacqueline-volkmer">GitHub: Projekte und Quellcode</a></li>
-</ul>
-<p>Die Links öffnen externe Plattformen. Für deren Nutzung gelten die Hinweise der jeweiligen Anbieter. Mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
-</section>
-</main>
+    <section class="container contact-layout" aria-label="Kontakt und Projekte">
+      <p class="contact-intro">Für eine Bewerbung, eine Projektanfrage oder eine Zusammenarbeit erreichst du mich am besten auf LinkedIn.</p>
+      <div class="contact-actions" role="group" aria-label="Kontaktmöglichkeiten">
+        <a class="contact-action contact-action-primary" href="https://www.linkedin.com/in/lara-jacqueline-volkmer-aa9067254/">
+          <strong>Auf LinkedIn schreiben</strong><span>Für Bewerbungen, Projekte und Zusammenarbeit</span>
+        </a>
+        <a class="contact-action contact-action-secondary" href="https://www.instagram.com/laara.jv/">
+          <strong>Auf Instagram schreiben</strong><span>Für kurze Nachrichten und kreative Anfragen</span>
+        </a>
+      </div>
+      <h2 class="contact-projects-title">Projekte ansehen</h2>
+      <a class="contact-project" href="https://github.com/larajacqueline-volkmer">GitHub: Projekte und Quellcode</a>
+      <p class="contact-note">Die Links öffnen meine Profile auf externen Plattformen. Mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+    </section>
+  </main>
 
   <!-- Footer -->
   <footer role="contentinfo">
