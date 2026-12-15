@@ -1,5 +1,5 @@
 const prefix = "ljv-portfolio-chess-strategic-";
-const cacheName = prefix + "43dfe0f085";
+const cacheName = prefix + "9192759d6e";
 const assets = [
   "./app.js",
   "./assets/apple-touch-icon.png",

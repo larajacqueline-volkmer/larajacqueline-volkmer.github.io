@@ -30,6 +30,7 @@ const state = {
   previousElapsed: 0,
   nextTriggerIndex: 0,
   fileHighlightIndex: 0,
+  playRequest: 0,
   tempo: 1,
   volume: 0.75,
   loop: false,
@@ -180,7 +181,14 @@ function buildPiano() {
     key.dataset.m = String(m);
     key.textContent = plainNote(m);
     key.title = `${midiToName(m)} · Tastatur: ${Object.entries(KEYBOARD_MAP).find(([,v]) => v === m)?.[0]?.toUpperCase() || '—'}`;
-    key.addEventListener('pointerdown', e => { e.preventDefault(); userNote(m, key); });
+    key.setAttribute('aria-label', midiToName(m));
+    key.addEventListener('pointerdown', e => {
+      if (e.button !== 0) return;
+      e.preventDefault();
+      userNote(m, key);
+    });
+    // Keyboard and assistive technology send a click without a pointer press.
+    key.addEventListener('click', e => { if (e.detail === 0) userNote(m, key); });
     piano.appendChild(key);
   });
   const blackPositions = [49,51,54,56,58,61,63,66,68,70];
@@ -196,7 +204,14 @@ function buildPiano() {
     key.textContent = plainNote(m);
     key.style.left = `${rightWhite * (100 / whiteCount)}%`;
     key.title = `${midiToName(m)}`;
-    key.addEventListener('pointerdown', e => { e.preventDefault(); userNote(m, key); });
+    key.setAttribute('aria-label', midiToName(m));
+    key.addEventListener('pointerdown', e => {
+      if (e.button !== 0) return;
+      e.preventDefault();
+      userNote(m, key);
+    });
+    // Keyboard and assistive technology send a click without a pointer press.
+    key.addEventListener('click', e => { if (e.detail === 0) userNote(m, key); });
     piano.appendChild(key);
   });
   drawLaneGrid(whiteCount);
@@ -335,6 +350,7 @@ function escapeHtml(s) { return String(s).replace(/[&<>'"]/g, ch => ({'&':'&amp;
 function escapeAttr(s) { return String(s).replace(/[^\w-]/g,''); }
 
 function stopAllAudio(resetClock = true) {
+  state.playRequest++;
   state.playing = false;
   if(state.practiceRunning) finishPracticeTimer();
   state.practiceRunning = false;
@@ -362,6 +378,7 @@ function togglePlay(forcePlay = null) {
   if (!wantPlay) {
     if (state.audioSource === 'file') audioPlayer.pause();
     state.playing = false;
+    cancelAnimationFrame(state.raf);
     $('#playBtn').textContent = '▶';
     return;
   }
@@ -369,17 +386,24 @@ function togglePlay(forcePlay = null) {
     initAudio();
     if (audioCtx.state === 'suspended') audioCtx.resume();
   } catch {}
+  if (state.elapsed >= durationOf() - 0.02) seekTo(state.loop ? state.loopA : 0);
   state.playing = true;
   state.transportStart = performance.now();
   state.transportBase = state.audioSource === 'file' ? audioPlayer.currentTime : state.elapsed;
   state.previousElapsed = state.elapsed;
   state.nextTriggerIndex = state.notes.findIndex(n => n.t >= state.elapsed - 0.001);
   state.fileHighlightIndex = state.notes.findIndex(n => n.t >= state.elapsed - 0.001);
-  if (state.nextTriggerIndex < 0) state.nextTriggerIndex = 0;
+  if (state.nextTriggerIndex < 0) state.nextTriggerIndex = state.notes.length;
+  if (state.fileHighlightIndex < 0) state.fileHighlightIndex = state.notes.length;
   $('#playBtn').textContent = 'Ⅱ';
   if (state.audioSource === 'file') {
     audioPlayer.playbackRate = state.tempo;
-    audioPlayer.play().catch(() => toast('Klicke erneut auf Play, um Audio zu starten.'));
+    const request = ++state.playRequest;
+    audioPlayer.play().catch(() => {
+      if (request !== state.playRequest || !state.playing || state.audioSource !== 'file') return;
+      stopAllAudio(false);
+      toast('Audio konnte nicht gestartet werden.');
+    });
   }
   cancelAnimationFrame(state.raf);
   state.raf = requestAnimationFrame(tick);
@@ -417,7 +441,7 @@ function tick(now) {
     state.transportStart = now;
     state.transportBase = state.loopA;
     state.nextTriggerIndex = state.notes.findIndex(n => n.t >= state.loopA);
-    if (state.nextTriggerIndex < 0) state.nextTriggerIndex = 0;
+    if (state.nextTriggerIndex < 0) state.nextTriggerIndex = state.notes.length;
   }
   if (!state.loop && state.elapsed >= durationOf() - 0.02) {
     stopAllAudio(false);
@@ -514,7 +538,7 @@ function startPractice() {
   state.practiceRunning = true;
   state.playing = false;
   beginPracticeTimer();
-  state.practiceIndex = Math.min(state.practiceIndex, state.notes.length - 1);
+  if (state.practiceIndex >= state.notes.length) state.practiceIndex = 0;
   state.practiceTargetAt = performance.now();
   $('#playBtn').textContent = 'Ⅱ';
   const target = state.notes[state.practiceIndex];
@@ -540,12 +564,14 @@ function evaluatePracticeInput(m) {
       finishPracticeTimer();
       $('#playBtn').textContent = '▶';
       $$('.white-key.target, .black-key.target').forEach(k => k.classList.remove('target'));
+      $('#nextNoteLabel').textContent = 'Übung abgeschlossen · erneut starten';
       toast('Übung abgeschlossen');
     } else {
       const next = state.notes[state.practiceIndex];
       state.practiceTargetAt = performance.now();
       pianoTone(next.m, 0.42, 0.45);
       setPersistentTarget(next.m);
+      $('#nextNoteLabel').textContent = `Spiele jetzt · ${plainNote(next.m)}`;
     }
     renderStats();
     drawNotes(state.elapsed);
@@ -969,7 +995,7 @@ function wireUI(){
     const tag=(e.target.tagName||'').toLowerCase();
     if(tag==='input'||tag==='select'||tag==='textarea')return;
     if(e.key==='Escape'){closeModals();return;}
-    if(e.code==='Space'){e.preventDefault();togglePlay();return;}
+    if(e.code==='Space'){if(e.target.closest?.('button'))return;e.preventDefault();togglePlay();return;}
     const m=KEYBOARD_MAP[e.key.toLowerCase()];
     if(Number.isFinite(m)){e.preventDefault();userNote(m);}
   });
@@ -1017,5 +1043,8 @@ window.addEventListener('beforeunload',()=>{persistCustomMeta();saveSettings();}
 
 // Pause practice when the app leaves the foreground.
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden && state.playing) togglePlay(false);
+  if (!document.hidden) return;
+  if (state.practiceRunning) togglePlay();
+  else if (state.playing) togglePlay(false);
+  saveSettings();
 });

@@ -1,5 +1,5 @@
 const prefix = "ljv-portfolio-studytown3d-";
-const cacheName = prefix + "4c4dc443fc";
+const cacheName = prefix + "a40296d59e";
 const assets = [
   "./app.js",
   "./assets/avatars/Car.png",

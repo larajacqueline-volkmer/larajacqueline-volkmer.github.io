@@ -168,6 +168,7 @@
       const res = await fetch('data/modules.json');
       if(!res.ok) throw new Error('HTTP '+res.status);
       const js = await res.json();
+      if (!Array.isArray(js) || !js.length || !js.every(m => m && typeof m.name === 'string' && m.name.trim())) throw new Error('Ungültige Moduldaten');
       return js;
     } catch(err){
       console.warn('Falle auf CONFIG.MODULES_FALLBACK zurück (Dateizugriff / CORS):', err);
@@ -422,6 +423,7 @@
 
   function closePanel(){
     panel.classList.remove('open');
+    document.getElementById('moduleSelect').value = '';
   }
   pClose.addEventListener('click', closePanel);
 
@@ -434,7 +436,7 @@
     left.appendChild(label);
     li.appendChild(left);
     const del = document.createElement('button'); del.textContent='✕'; del.className='btn';
-    del.addEventListener('click', ()=> li.remove());
+    del.addEventListener('click', ()=> { li.remove(); persistOpenPanel(); });
     li.dataset.text = text;
     pChecks.appendChild(li);
   }
@@ -443,13 +445,14 @@
     if(!t) return;
     addChecklistItem(t, false);
     pCheckInput.value = '';
+    persistOpenPanel();
   });
 
   function addResItem(cat, text){
     const li = document.createElement('li');
     const span = document.createElement('span'); span.textContent = text;
     const del = document.createElement('button'); del.textContent='✕'; del.className='btn';
-    del.addEventListener('click', ()=> li.remove());
+    del.addEventListener('click', ()=> { li.remove(); persistOpenPanel(); });
     li.appendChild(span); li.appendChild(del);
     resLists[cat].appendChild(li);
   }
@@ -460,15 +463,31 @@
       if(!v) return;
       addResItem(cat, v);
       resInputs[cat].value='';
+      persistOpenPanel();
     });
   });
+
+  for (const [input, button] of [[pCheckInput, pCheckAdd], ...resAddBtns.map(btn => [resInputs[btn.dataset.cat], btn])]) {
+    input.addEventListener('keydown', event => {
+      if (event.key === 'Enter' && !event.isComposing) { event.preventDefault(); button.click(); }
+    });
+  }
+  pNotes.addEventListener('input', persistOpenPanel);
+  pStatus.addEventListener('change', persistOpenPanel);
+  pChecks.addEventListener('change', persistOpenPanel);
+
+  function persistOpenPanel() {
+    if (panel.classList.contains('open')) gatherPanelData();
+  }
 
   // ---------- Persistence ----------
   const STORAGE_KEY = 'ljv-studyTown3D:v2';
   function loadSession(){
     try{
       const raw = localStorage.getItem(STORAGE_KEY);
-      return raw ? JSON.parse(raw) : { modules:{}, avatar: avatarSelect.value };
+      const saved = raw ? JSON.parse(raw) : null;
+      if (saved && saved.modules && typeof saved.modules === 'object' && !Array.isArray(saved.modules)) return saved;
+      return { modules:{}, avatar: avatarSelect.value };
     }catch(e){ console.warn('localStorage parse', e); return { modules:{}, avatar: avatarSelect.value }; }
   }
   function saveSession(){
@@ -508,6 +527,7 @@
       version: 1,
       exportedAt: new Date().toISOString(),
       camera: { x: camera.position.x, y: camera.position.y, z: camera.position.z },
+      cameraTarget: { x: controls.target.x, y: controls.target.y, z: controls.target.z },
       avatar: avatarSelect.value,
       modules: session.modules
     };
@@ -527,17 +547,28 @@
         if (!data || typeof data.modules !== 'object' || !data.modules || Array.isArray(data.modules)) throw new Error('Modulliste fehlt');
         for (const value of Object.values(data.modules)) {
           if (!value || !['todo','enrolled','passed'].includes(value.status) || typeof value.notes !== 'string'
-            || !Array.isArray(value.checklist) || !value.resources) throw new Error('Ungültige Moduldaten');
+            || !Array.isArray(value.checklist) || !value.checklist.every(item => item && typeof item.text === 'string' && typeof item.done === 'boolean')
+            || !value.resources || typeof value.resources !== 'object' || Array.isArray(value.resources)
+            || !Object.keys(resLists).every(key => Array.isArray(value.resources[key]) && value.resources[key].every(item => typeof item === 'string'))) throw new Error('Ungültige Moduldaten');
         }
         session.modules = data.modules;
-        if(data.avatar){ avatarSelect.value = data.avatar; setAvatarSprite(data.avatar); }
+        if(data.avatar && Object.hasOwn(CONFIG.AVATARS, data.avatar)){ avatarSelect.value = data.avatar; setAvatarSprite(data.avatar); }
+        const validPosition = vec => vec && [vec.x, vec.y, vec.z].every(Number.isFinite);
+        if (validPosition(data.camera)) {
+          tween = null;
+          setCamera(data.camera);
+          if (validPosition(data.cameraTarget)) controls.target.set(data.cameraTarget.x, data.cameraTarget.y, data.cameraTarget.z);
+          controls.update();
+        }
         saveSession();
         // If a house is open, refresh its view
-        if(selectedHouse) openPanel(selectedHouse);
+        if(selectedHouse && panel.classList.contains('open')) openPanel(selectedHouse);
         alert('Import erfolgreich.');
       }catch(e){ alert('Ungültige Datei: ' + e.message); }
     };
+    reader.onerror = () => alert('Die Datei konnte nicht gelesen werden.');
     reader.readAsText(file);
+    importFile.value = '';
   });
 
   // Reset / Home
@@ -595,6 +626,7 @@
   }
 
   document.getElementById('moduleSelect').addEventListener('change', event => {
+    if (event.target.value === "") return;
     const house = buildings[Number(event.target.value)];
     if (house) focusHouse(house);
   });

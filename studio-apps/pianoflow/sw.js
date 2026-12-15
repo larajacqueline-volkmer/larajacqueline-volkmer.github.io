@@ -1,5 +1,5 @@
 const prefix = "ljv-portfolio-pianoflow-";
-const cacheName = prefix + "24fa13b984";
+const cacheName = prefix + "0eb61c25ab";
 const assets = [
   "./404.html",
   "./app.js",
