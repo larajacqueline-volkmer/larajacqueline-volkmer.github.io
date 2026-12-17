@@ -30,7 +30,7 @@
 <section class="panel" aria-labelledby="result-title"><h2 id="result-title">Ergebnis</h2><div class="results" aria-live="polite"><div class="result"><p>Brutto pro Monat (Durchschnitt)</p><output id="monthly">–</output></div><div class="result"><p>Brutto pro Jahr</p><output id="annual">–</output></div></div><p class="small" id="status" role="status"></p></section>
 <p class="small">Rechenbasis: Wochenstunden × Stundenlohn × 52 Wochen; Monatsbrutto = Jahresbrutto ÷ 12. Ohne Steuern, Sozialabgaben, Zuschläge und Sonderzahlungen. Der Rechner speichert keine Eingaben.</p><p><a href="../">Zum App Studio</a></p></main>
 <script>
-const get=id=>document.getElementById(id); const form=get('inputs'); const eur=new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR'});
+const get=id=>document.getElementById(id); const form=get('inputs'); const eur=new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR',useGrouping:'always'});
 function update(){const valid=form.checkValidity();const total=valid?get('hours').valueAsNumber*get('wage').valueAsNumber*52:0;get('monthly').textContent=valid?eur.format(total/12):'–';get('annual').textContent=valid?eur.format(total):'–';get('status').textContent=valid?'':'Bitte gültige Werte für beide Felder eingeben.';}
 form.addEventListener('submit',e=>e.preventDefault());form.addEventListener('input',update);update();
 </script></body></html>
