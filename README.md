@@ -24,7 +24,7 @@ Die statischen Seiten benötigen keinen Build-Schritt. Repository klonen und üb
 
 ## Qualitätssicherung
 
-Der [Browser-Test](./studio-apps/checks/browser.py) enthält Prüfungen für 15 Apps und das Development Center. Der letzte bestätigte erfolgreiche Lauf deckte neun App-Hauptfunktionen ab. Die Live-Verfügbarkeit und weitere Funktionen sind gesondert zu prüfen. Einige Apps verwenden lokale Speicherung statt Cloud-Synchronisierung.
+Der [Browser-Test](./studio-apps/checks/browser.py) enthält Prüfungen für 15 Apps und das Development Center. Der Lauf vom 15. Dezember 2026 bestätigte 13 von 15 App-Hauptfunktionen; Brutto-Rechner und Brain App scheiterten. Der erneute Test nach den QA-Änderungen steht aus. Die Live-Verfügbarkeit und weitere Funktionen sind gesondert zu prüfen. Einige Apps verwenden lokale Speicherung statt Cloud-Synchronisierung.
 
 ## Eigenständige App-Repositories
 
@@ -38,4 +38,4 @@ Der [Browser-Test](./studio-apps/checks/browser.py) enthält Prüfungen für 15 
 - [vocabit](https://github.com/larajacqueline-volkmer/vocabit) · [Live-Demo](https://larajacqueline-volkmer.github.io/studio-apps/vocabit/)
 - [block-adventure](https://github.com/larajacqueline-volkmer/block-adventure) · [Live-Demo](https://larajacqueline-volkmer.github.io/studio-apps/block-adventure/)
 
-Die neun neuen Repositories enthalten zusammen 127 anhand von Git-Hashes überprüfte Originaldateien. Das zentrale App Studio bleibt die veröffentlichte Referenz; Änderungen an den Kopien müssen bewusst abgeglichen werden.
+Der Abgleich vom 17. Dezember 2026 ergab 120 von 127 identischen Dateien; sieben Dateien weichen ab. Die Synchronisierung wird in separaten QA-Branches geprüft. Das zentrale App Studio bleibt die veröffentlichte Referenz; Änderungen an den Kopien müssen bewusst abgeglichen werden.

@@ -49,3 +49,8 @@ body.light {
   background-color: var(--bg, #050510);
 }
 
+
+/* Keep the note editor toolbar accessible at narrow viewport widths. */
+#root div:has(> input[placeholder="Titel"]) { flex-wrap: wrap; flex-shrink: 0; min-width: 0; }
+#root div:has(> input[placeholder="Titel"]) > input { min-width: 0; flex: 1 1 12rem; }
+#root div:has(> input[placeholder="Titel"]) > select, #root div:has(> input[placeholder="Titel"]) > button { flex: 0 0 auto; }

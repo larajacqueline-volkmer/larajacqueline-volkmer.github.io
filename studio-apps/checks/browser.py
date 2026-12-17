@@ -72,10 +72,20 @@ def use(page,app):
  if app=='brutto-rechner':
   page.locator('#hours').fill('20')
   page.locator('#wage').fill('15')
-  assert page.locator('#annual').inner_text().replace('\\u00a0',' ')=='15.600,00 €'
-  assert page.locator('#monthly').inner_text().replace('\\u00a0',' ')=='1.300,00 €'
+  def read_euros(selector):
+   actual=page.locator(selector).inner_text()
+   assert actual.strip().endswith('€'), f'{selector}: expected EUR, got {actual!r}'
+   return float(''.join(actual.strip()[:-1].split()).replace('.', '').replace(',', '.'))
+  assert read_euros('#annual')==15600, page.locator('#annual').inner_text()
+  assert read_euros('#monthly')==1300, page.locator('#monthly').inner_text()
   page.locator('#hours').fill('169')
-  assert page.locator('#annual').inner_text()=='–'
+  assert page.locator('#annual').inner_text()=='–', page.locator('#annual').inner_text()
+  assert page.locator('#monthly').inner_text()=='–', page.locator('#monthly').inner_text()
+  assert 'gültige Werte' in page.locator('#status').inner_text()
+  page.locator('#hours').fill('20')
+  page.locator('#wage').fill('15.5')
+  assert read_euros('#annual')==16120, page.locator('#annual').inner_text()
+  assert read_euros('#monthly')==1343.33, page.locator('#monthly').inner_text()
  if app=='block-adventure':
   tap('#jumpBtn')
   tap('#saveButton')
@@ -97,6 +107,7 @@ def use(page,app):
   page.get_by_role('button',name='Neue Notiz').tap()
   page.get_by_placeholder('Titel').fill('Browser-Test')
   page.get_by_placeholder('Notiztext. Aufgaben z. B. mit - [ ] Todo').fill('Testinhalt')
+  assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), 'Brain App has horizontal overflow'
   page.get_by_role('button',name='Speichern',exact=True).tap()
   page.reload()
   page.get_by_role('button',name='Browser-Test',exact=False).tap()
