@@ -1,0 +1,27 @@
+name: App Studio repository drift
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'studio-apps/**'
+      - '.github/workflows/repository-drift.yml'
+  workflow_dispatch:
+  schedule:
+    - cron: '30 7 * * 1'
+permissions:
+  contents: read
+jobs:
+  drift:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare public Git trees
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            python studio-apps/checks/repository_sync.py
+          else
+            python studio-apps/checks/repository_sync.py --strict
+          fi
