@@ -52,3 +52,9 @@ Die Code-Suche fand in Google Drive und OneDrive weitere Kandidaten zu vorhanden
 ## Repository-Abgleich und QA-Erweiterung · 9. Dezember 2026
 
 Neun eigenständige App-Repositories wurden mit insgesamt 127 identischen Git-Blobs abgeglichen. Der letzte bestätigte [Pages-Lauf](https://github.com/larajacqueline-volkmer/larajacqueline-volkmer.github.io/actions/runs/48389317895) und [Browser-Lauf](https://github.com/larajacqueline-volkmer/larajacqueline-volkmer.github.io/actions/runs/48389319002) waren erfolgreich. Die Browser-Suite wird um Snake, Brutto-Rechner, Block Adventure, Studienübersicht, Brain App, Farmspiel und Development Center erweitert. Die neuen Tests sind noch nicht als bestanden bestätigt. Die verbleibenden sieben Repository-Erstellungen waren zuvor durch ein GitHub Secondary Rate Limit blockiert. Cloud-Fundstellen wurden nur anhand der Metadaten gesichtet; Originale wurden nicht verändert.
+
+## Audit vom 17. Dezember 2026
+
+Der jüngste [Browser-Lauf vom 15. Dezember](https://github.com/larajacqueline-volkmer/larajacqueline-volkmer.github.io/actions/runs/49463415617) meldete 13 von 15 App-Hauptfunktionstests als PASS; Brutto-Rechner und Brain App scheiterten. Das Development Center bestand. Pages-Deployment war erfolgreich. Der QA-Branch enthält einen responsiven Fix für die Brain-App-Toolbar und präzisere numerische Rechner-Regressionstests. Ein neuer grüner CI-Lauf ist vor dem Merge erforderlich.
+
+Der aktuelle Abgleich ergab 120 identische und 7 abweichende Dateien von 127 in neun Einzelrepositories. Die Studio-Fassung enthält neuere Änderungen bei PianoFlow, Chess und StudyTown sowie einen Unterstützungslink im Focus Timer. Memoria ist eine separate abweichende Fassung und muss funktional verglichen werden. Main-Branches sind bis zum Review nicht geändert.
