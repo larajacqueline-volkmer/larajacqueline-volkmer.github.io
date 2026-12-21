@@ -58,3 +58,10 @@ Neun eigenständige App-Repositories wurden mit insgesamt 127 identischen Git-Bl
 Der jüngste [Browser-Lauf vom 15. Dezember](https://github.com/larajacqueline-volkmer/larajacqueline-volkmer.github.io/actions/runs/49463415617) meldete 13 von 15 App-Hauptfunktionstests als PASS; Brutto-Rechner und Brain App scheiterten. Das Development Center bestand. Pages-Deployment war erfolgreich. Der QA-Branch enthält einen responsiven Fix für die Brain-App-Toolbar und präzisere numerische Rechner-Regressionstests. Ein neuer grüner CI-Lauf ist vor dem Merge erforderlich.
 
 Der aktuelle Abgleich ergab 120 identische und 7 abweichende Dateien von 127 in neun Einzelrepositories. Die Studio-Fassung enthält neuere Änderungen bei PianoFlow, Chess und StudyTown sowie einen Unterstützungslink im Focus Timer. Memoria ist eine separate abweichende Fassung und muss funktional verglichen werden. Main-Branches sind bis zum Review nicht geändert.
+
+
+## Aktualisierung vom 21. Dezember 2026
+
+Die auf dieser Seite genannte Fehlermeldung zu Brutto-Rechner und Brain App beschreibt einen älteren Testlauf. Die Korrekturen aus dem QA-Branch sind inzwischen im Hauptbranch. Der [Browser-Lauf vom 21. Dezember](https://github.com/larajacqueline-volkmer/larajacqueline-volkmer.github.io/actions/runs/50520066733) war erfolgreich. Die Testdatei prüft die Hauptfunktionen aller 15 Studio-Apps und das Development Center. Ein erfolgreicher Hauptfunktionstest ersetzt keine vollständige Prüfung aller Menüs und Sonderfälle.
+
+Die Portfolio-Startseite zeigt jetzt drei ausgewählte Projekte. Für MindBridge gibt es eine Fallstudie. StudyTown kennzeichnet die älteren Modulnamen sichtbar als Beispieldaten; Memoria bezeichnet seine PDF-Funktion ausdrücklich als lokale Vorschau ohne automatische Lernkartenerstellung.
